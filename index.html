@@ -127,10 +127,10 @@ a{color:inherit;text-decoration:none}
   <div class="rail">
     <div class="track" role="tablist" aria-label="Oyunlar">
       <span class="bracket" aria-hidden="true"></span>
-      <button class="tile" role="tab" id="trace-memory" data-name="Trace Memory" data-sub="CING, 2005 · Türkçe yama v1.0" data-icon="img/ikon-trace.webp" data-dl="https://github.com/tetsu859/trace-memory-tr/releases/latest" data-repo="https://github.com/tetsu859/trace-memory-tr"><img src="img/ikon-trace.webp" width="256" height="256" alt="Trace Memory"></button>
-      <button class="tile" role="tab" id="professor-layton" data-name="Professor Layton and the Curious Village" data-sub="LEVEL-5, 2007 · Türkçe yama v1.0" data-icon="img/ikon-layton.webp" data-dl="https://github.com/tetsu859/professor-layton-tr/releases/latest" data-repo="https://github.com/tetsu859/professor-layton-tr"><img src="img/ikon-layton.webp" width="256" height="256" alt="Professor Layton and the Curious Village"></button>
-      <button class="tile" role="tab" id="tomodachi-collection" data-name="Tomodachi Collection" data-sub="Nintendo, 2009 · Türkçe yama v1.0" data-icon="img/ikon-tomodachi.webp" data-dl="https://github.com/tetsu859/tomodachi-collection-tr/releases/latest" data-repo="https://github.com/tetsu859/tomodachi-collection-tr"><img src="img/ikon-tomodachi.webp" width="256" height="256" alt="Tomodachi Collection"></button>
-      <button class="tile q" role="tab" id="sirada" data-name="Sırada" data-sub="Hotel Dusk ve Chrono Trigger, testler sürüyor" aria-label="Sırada">?</button>
+      <button class="tile" role="tab" id="t-trace-memory" data-slug="trace-memory" data-name="Trace Memory" data-sub="CING, 2005 · Türkçe yama v1.0" data-icon="img/ikon-trace.webp" data-dl="https://github.com/tetsu859/trace-memory-tr/releases/latest" data-repo="https://github.com/tetsu859/trace-memory-tr"><img src="img/ikon-trace.webp" width="256" height="256" alt="Trace Memory"></button>
+      <button class="tile" role="tab" id="t-professor-layton" data-slug="professor-layton" data-name="Professor Layton and the Curious Village" data-sub="LEVEL-5, 2007 · Türkçe yama v1.0" data-icon="img/ikon-layton.webp" data-dl="https://github.com/tetsu859/professor-layton-tr/releases/latest" data-repo="https://github.com/tetsu859/professor-layton-tr"><img src="img/ikon-layton.webp" width="256" height="256" alt="Professor Layton and the Curious Village"></button>
+      <button class="tile" role="tab" id="t-tomodachi-collection" data-slug="tomodachi-collection" data-name="Tomodachi Collection" data-sub="Nintendo, 2009 · Türkçe yama v1.0" data-icon="img/ikon-tomodachi.webp" data-dl="https://github.com/tetsu859/tomodachi-collection-tr/releases/latest" data-repo="https://github.com/tetsu859/tomodachi-collection-tr"><img src="img/ikon-tomodachi.webp" width="256" height="256" alt="Tomodachi Collection"></button>
+      <button class="tile q" role="tab" id="t-sirada" data-slug="sirada" data-name="Sırada" data-sub="Hotel Dusk ve Chrono Trigger, testler sürüyor" aria-label="Sırada">?</button>
       <span class="slot" aria-hidden="true"></span>
       <span class="slot" aria-hidden="true"></span>
       <span class="slot" aria-hidden="true"></span>
@@ -179,7 +179,7 @@ a{color:inherit;text-decoration:none}
     if (has) { $('#a-dl').href = tab.dataset.dl; $('#a-repo').href = tab.dataset.repo; }
     layout();
     if (opts.focus) tab.focus({preventScroll: true});
-    if (!opts.init) history.replaceState(null, '', '#' + tab.id);
+    if (!opts.init) history.replaceState(null, '', '#' + tab.dataset.slug);
   }
 
   tabs.forEach((t, i) => t.addEventListener('click', () => select(i)));
@@ -209,10 +209,8 @@ a{color:inherit;text-decoration:none}
   tick(); setInterval(tick, 15000);
 
   new ResizeObserver(layout).observe(rail);
-  const start = tabs.findIndex(t => '#' + t.id === location.hash);
+  const start = tabs.findIndex(t => '#' + t.dataset.slug === location.hash);
   select(start < 0 ? 0 : start, {init: true});
-  if (tabs.includes(document.activeElement)) document.activeElement.blur();
-  requestAnimationFrame(() => { if (tabs.includes(document.activeElement)) document.activeElement.blur(); });
 })();
 </script>
 </body>

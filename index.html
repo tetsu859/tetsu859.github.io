@@ -52,13 +52,25 @@ a{color:inherit;text-decoration:none}
 .batt i{width:5px;height:10px;background:#4fa3d8}
 
 /* menü */
-.photo{flex:1;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center}
-.frame{position:relative;width:min(100cqw - 40px,(100cqh - 20px) * 4 / 3);aspect-ratio:4/3;background:#f8f8f8;padding:clamp(4px,.6vw,8px);box-shadow:3px 3px 0 #a8a8a8,0 0 0 1px #c8c8c8}
+.photo{flex:1;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center;gap:clamp(20px,3vw,48px);padding:0 clamp(16px,3vw,48px)}
+.side{flex:1;min-width:0;max-width:360px;position:relative;align-self:stretch}
+.side>div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:0;visibility:hidden;transition:opacity .25s}
+.side>div[data-on]{opacity:1;visibility:visible}
+.side.l>div{text-align:right;align-items:flex-end}
+.side h3{margin:0;font-size:clamp(13px,1.8vh,16px);font-weight:800;letter-spacing:.04em;color:var(--user)}
+.side p{margin:4px 0 0;font-size:clamp(15px,2.1vh,19px);font-weight:600;color:#505050;line-height:1.45}
+.side dl{margin:4px 0 0;display:grid;gap:2px}
+.side dt{font-size:clamp(12px,1.6vh,14px);font-weight:700;color:#8a8a8a}
+.side dd{margin:0 0 8px;font-size:clamp(15px,2vh,18px);color:#404040;overflow-wrap:anywhere}
+.side code{font:clamp(12px,1.6vh,14px)/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:#404040}
+@media (max-width:959px){.side{display:none}}
+.frame{position:relative;flex:0 0 auto;width:min(100cqw - 40px,(100cqh - 20px) * 4 / 3);aspect-ratio:4/3;background:#f8f8f8;padding:clamp(4px,.6vw,8px);box-shadow:3px 3px 0 #a8a8a8,0 0 0 1px #c8c8c8}
 .frame img,.frame .note{position:absolute;inset:clamp(4px,.6vw,8px);width:calc(100% - 2 * clamp(4px,.6vw,8px));height:calc(100% - 2 * clamp(4px,.6vw,8px));object-fit:cover;opacity:0;transition:opacity .25s}
 .frame [data-on]{opacity:1}
 .frame .note{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4%;padding:0 8%;text-align:center;background:#a8d0c8;color:#68a8a0;font-size:clamp(14px,4.2cqh,26px);line-height:1.45}
 .note svg{width:12%;fill:#70b0a8}
-@media (max-height:480px){.photo{flex:1}.frame{display:none}}
+@media (min-width:960px){.frame{width:min(100cqw - 560px,(100cqh - 20px) * 4 / 3)}}
+@media (max-height:480px){.photo{flex:1}.frame,.side{display:none}}
 .menu{flex:0 0 auto;display:flex;flex-direction:column;padding:6px 0 10px}
 .tabs{display:flex;justify-content:space-between;align-items:flex-end;height:clamp(32px,4.6vh,46px)}
 .tab{display:inline-flex;align-items:center;gap:8px;height:100%;padding:0 clamp(12px,1.6vw,20px);font-size:clamp(15px,2.2vh,21px);font-weight:700;color:var(--ink);
@@ -111,7 +123,7 @@ a{color:inherit;text-decoration:none}
 .marks i{position:absolute;top:50%;width:4px;height:4px;margin-left:-2px;transform:translateY(-50%);background:#8a908a;border-radius:1px}
 .marks i.app{width:8px;height:clamp(8px,1.1vh,12px);margin-left:-4px;background:#586858}
 .marks i.cur{background:#808080;height:clamp(14px,2vh,20px);width:8px;margin-left:-4px}
-@media (prefers-reduced-motion:reduce){.track,.tile,.handle,.frame img,.frame .note{transition:none}}
+@media (prefers-reduced-motion:reduce){.track,.tile,.handle,.frame img,.frame .note,.side>div{transition:none}}
 </style>
 </head>
 <body>
@@ -125,12 +137,24 @@ a{color:inherit;text-decoration:none}
 </header>
 
 <div class="photo">
+  <aside class="side l" aria-label="Oyun hakkında">
+    <div data-for="trace-memory" data-on><section><h3>HİKÂYE</h3><p>Ashley, on dört yaşına girmeden bir gün önce ölü sandığı babasından mektup alır ve Blood Edward Adası'na gider.</p></section><section><h3>ÇEVRİLEN</h3><p>Tüm diyaloglar, mektuplar, günlükler, DTS mesajları ve yazılı resimler.</p></section></div>
+    <div data-for="professor-layton"><section><h3>HİKÂYE</h3><p>Layton ve Luke, bir mirasın peşinde St. Mystere köyüne gelir. Köyde herkes bir bulmacayla konuşur.</p></section><section><h3>ÇEVRİLEN</h3><p>Bütün konuşmalar, bulmacalar, ipuçları ve çözümler. Kelime oyunlu bulmacalar Türkçede yeniden kuruldu.</p></section></div>
+    <div data-for="tomodachi-collection"><section><h3>HİKÂYE</h3><p>Tomodachi Life serisinin ilk oyunu. Mii'lerle dolu bir adada onların dertlerini, aşklarını ve şarkılarını izlersin.</p></section><section><h3>ÇEVRİLEN</h3><p>Konuşmalar, haberler, meslek falları, şarkı kelimeleri ve menüler. Klavyeye ğ, ı, İ, ş eklendi.</p></section></div>
+    <div data-for="sirada"><section><h3>YOLDA</h3><p>Hotel Dusk: Room 215 ve Chrono Trigger. İkisinin de çevirisi bitti.</p></section></div>
+  </aside>
   <div class="frame">
     <img src="img/ust-trace.webp" width="512" height="384" alt="Trace Memory oyunundan Türkçe ekran" data-for="trace-memory" data-on fetchpriority="high">
     <img src="img/ust-layton.webp" width="512" height="384" alt="Professor Layton oyunundan Türkçe bulmaca metni" data-for="professor-layton" loading="lazy">
     <img src="img/ust-tomodachi.webp" width="512" height="384" alt="Tomodachi Collection oyunundan Türkçe Mii Haber ekranı" data-for="tomodachi-collection" loading="lazy">
     <div class="note" data-for="sirada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l1.5 2H20a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3.5zm3 4a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"/></svg><p>Hotel Dusk: Room 215 ve Chrono Trigger yolda. Çeviriler bitti, oyun içi testler sürüyor.</p></div>
   </div>
+  <aside class="side r" aria-label="Uyumlu sürüm">
+    <div data-for="trace-memory" data-on><dl><dt>UYUMLU SÜRÜM</dt><dd>Trace Memory (USA)</dd><dt>OYUN KODU</dt><dd>ANOE</dd><dt>SHA-1</dt><dd><code>3483619bbf85bec08009e8b04a07926fbf593f4d</code></dd><dt>TEST</dt><dd>melonDS</dd></dl></div>
+    <div data-for="professor-layton"><dl><dt>UYUMLU SÜRÜM</dt><dd>Curious Village (USA)</dd><dt>OYUN KODU</dt><dd>A5FE</dd><dt>SHA-1</dt><dd><code>dd2841e98b0301831c617e401d8400f7adc394b0</code></dd><dt>TEST</dt><dd>melonDS</dd></dl></div>
+    <div data-for="tomodachi-collection"><dl><dt>UYUMLU SÜRÜM</dt><dd>Tomodachi Collection (Japan) Rev 1</dd><dt>OYUN KODU</dt><dd>CCUJ</dd><dt>SHA-1</dt><dd><code>f37d5ff0e3444cf3fab38890efb71f4f14c96994</code></dd><dt>TEST</dt><dd>melonDS</dd></dl></div>
+    <div data-for="sirada"><dl><dt>DURUM</dt><dd>Oyun içi testler sürüyor</dd></dl></div>
+  </aside>
 </div>
 
 <main class="menu">
@@ -191,7 +215,7 @@ a{color:inherit;text-decoration:none}
   const items = [...document.querySelectorAll('.tile,.slot')];
   const rail = $('.rail'), track = $('.track'), marks = $('.marks'), handle = $('.handle');
   const apps = tabs.map(t => !t.classList.contains('q'));
-  const shots = [...document.querySelectorAll('.frame [data-for]')];
+  const shots = [...document.querySelectorAll('.frame [data-for], .side [data-for]')];
   let cur = 0;
 
   function layout() {

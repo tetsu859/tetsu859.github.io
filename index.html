@@ -13,10 +13,10 @@
 <meta property="og:url" content="https://tetsu859.github.io/">
 <meta property="og:image" content="https://tetsu859.github.io/img/og.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f1f2f4">
+<meta name="theme-color" content="#e4e6e9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 [
  {"@context":"https://schema.org","@type":"WebSite","name":"DS Türkçe","url":"https://tetsu859.github.io/","inLanguage":"tr"},
@@ -34,209 +34,284 @@
 </script>
 <style>
 :root{
-  --bg:#f1f2f4; --card:#ffffff; --line:#dfe2e6; --text:#1d1f23; --muted:#6b7079;
-  --accent:#1a9fdc; --accent-ink:#ffffff;
+  --page:#e4e6e9; --body:#2b2d31; --bezel:#151618; --text:#2a2d33; --muted:#6c727b;
+  --scr:#f4f5f7; --scr2:#e6e9ed; --line:#d5d9de;
+  --blue:#29a3dd; --blue-d:#1284bd; --blue-l:#bfe6f8;
   --gut:16px;
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:400 15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-img{display:block;max-width:100%;height:auto}
+body{margin:0;min-height:100vh;background:var(--page);color:var(--text);font:600 15px/1.5 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif}
+img{display:block;max-width:100%}
 a{color:inherit}
-h1,h2{margin:0;letter-spacing:-.02em;line-height:1.15}
 p{margin:0}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.wrap{width:100%;max-width:960px;margin:0 auto;padding:0 var(--gut)}
-@media (min-width:720px){:root{--gut:28px}}
+h1,h2{margin:0;line-height:1.15}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 
-/* durum çubuğu */
-.bar{border-bottom:1px solid var(--line);background:#fafbfc}
-.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:44px;font-size:13px;color:var(--muted)}
-.bar h1{font-size:14px;font-weight:600;color:var(--text);letter-spacing:0}
-.bar a{text-decoration:none}
-.bar a:hover{color:var(--text)}
+.stage{max-width:1000px;margin:0 auto;padding:20px var(--gut) 40px;display:grid;gap:24px;justify-items:center}
+@media (min-width:920px){.stage{grid-template-columns:480px 1fr;align-items:start;gap:48px;padding-top:48px}}
 
-main{flex:1;padding-top:28px;padding-bottom:8px}
-@media (min-width:720px){main{padding-top:44px}}
+/* cihaz */
+.ds{width:min(100%,480px);background:var(--body);border-radius:22px;padding:12px;box-shadow:0 2px 0 #44474d inset,0 18px 40px rgba(0,0,0,.18)}
+.half{background:var(--bezel);border-radius:12px;padding:8px}
+.hinge{height:16px;margin:0 8%;background:linear-gradient(#1c1d20,#3a3c41 45%,#1c1d20);border-radius:3px}
+.scr{position:relative;aspect-ratio:4/3;container-type:inline-size;overflow:hidden;border-radius:3px;background:var(--scr);user-select:none;-webkit-user-select:none}
 
 /* üst ekran */
-.screen{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05)}
-.panel{display:grid;gap:20px}
-.panel+.panel{margin-top:28px;padding-top:28px;border-top:1px solid var(--line)}
-.js .panel+.panel{margin-top:0;padding-top:0;border-top:0}
-.panel[hidden]{display:none}
-@media (min-width:720px){
-  .shot{max-width:260px}
-  .screen{padding:24px}
-  .panel{grid-template-columns:220px 1fr;gap:32px;align-items:center}
-}
-.shot{width:100%;max-width:170px;margin:0 auto;aspect-ratio:2/3;border-radius:10px;background:#e8eaed}
-.panel h2{font-size:clamp(22px,4vw,32px);font-weight:700}
-.sub{margin-top:4px;font-size:13px;color:var(--muted)}
-.desc{margin-top:14px;max-width:52ch}
-.meta{margin:16px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13px}
+.status{position:absolute;inset:0 0 auto;z-index:2;height:8.5cqw;display:flex;align-items:center;gap:2cqw;padding:0 2.4cqw;font-size:3.6cqw;color:#fff;background:linear-gradient(#8d939b,#5f646b);border-bottom:.4cqw solid #4c5056}
+.status .user{flex:1;font-weight:800;white-space:nowrap}
+.status time{font-variant-numeric:tabular-nums}
+.batt{display:flex;gap:.45cqw;padding:.6cqw;border:.4cqw solid #fff;border-radius:.8cqw;position:relative}
+.batt::after{content:"";position:absolute;right:-1.3cqw;top:30%;width:.8cqw;height:40%;background:#fff;border-radius:0 .3cqw .3cqw 0}
+.batt i{width:1.2cqw;height:2.2cqw;background:#7be07b;border-radius:.2cqw}
+.view{position:absolute;inset:8.5cqw 0 0}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:bottom;image-rendering:auto;opacity:0;transition:opacity .25s}
+.view [data-on]{opacity:1}
+.view .soon{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw;background:repeating-linear-gradient(0deg,var(--scr) 0 2.5cqw,#eceef1 2.5cqw 5cqw);opacity:0;transition:opacity .25s;color:var(--muted);font-size:4cqw}
+.view .soon b{font-size:14cqw;line-height:1;color:#c2c7ce}
+
+/* alt ekran */
+.bottom{background:linear-gradient(var(--scr) 0 70%,var(--scr2));display:flex;flex-direction:column;padding:3.2cqw 0 0}
+.bubble{position:relative;margin:0 6cqw;height:15cqw;display:flex;align-items:center;gap:2.6cqw;padding:0 3cqw;background:#fff;border:.4cqw solid var(--line);border-radius:3.2cqw;box-shadow:0 .6cqw 1.6cqw rgba(0,0,0,.08)}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-2.3cqw;width:4cqw;height:4cqw;background:#fff;border-right:.4cqw solid var(--line);border-bottom:.4cqw solid var(--line);transform:translateX(-50%) rotate(45deg)}
+.bubble .mini{flex:0 0 auto;width:9.5cqw;height:9.5cqw;border-radius:1.8cqw;object-fit:cover;background:var(--scr2)}
+.bubble strong{display:block;font-size:4.3cqw;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bubble span{display:block;font-size:3.1cqw;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bubble div{min-width:0}
+
+.rail{position:relative;height:27cqw;margin-top:3.4cqw;overflow:hidden;touch-action:pan-y}
+.track{position:absolute;left:0;top:50%;display:flex;gap:4cqw;transform:translate(var(--x,0),-50%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.tile,.slot{flex:0 0 auto;width:17cqw;height:17cqw;border-radius:3.2cqw}
+.tile{padding:0;border:.8cqw solid #fff;background:var(--scr2);overflow:hidden;cursor:pointer;box-shadow:0 .5cqw 1.2cqw rgba(0,0,0,.18);transition:transform .2s}
+.tile img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.tile.q{display:flex;align-items:center;justify-content:center;font:800 7cqw/1 Nunito,sans-serif;color:#9aa1aa}
+.tile[aria-selected="true"]{transform:scale(1.18);box-shadow:0 0 0 .9cqw var(--blue-l),0 0 0 1.6cqw var(--blue),0 1cqw 2cqw rgba(0,0,0,.2)}
+.slot{border:.5cqw dashed #c9ced5;background:rgba(255,255,255,.4)}
+
+.acts{display:flex;justify-content:center;gap:2.4cqw;height:9cqw;margin-top:1cqw}
+.acts a,.acts span{display:inline-flex;align-items:center;justify-content:center;padding:0 4.2cqw;border-radius:99px;font-size:3.6cqw;font-weight:800;text-decoration:none;white-space:nowrap}
+.acts .go{color:#fff;background:linear-gradient(var(--blue),var(--blue-d));box-shadow:0 .5cqw 0 #0d6a99}
+.acts .more{background:#fff;border:.4cqw solid var(--line);box-shadow:0 .5cqw 0 #cfd3d9}
+.acts .wait{color:var(--muted)}
+.acts[hidden]{display:none}
+
+.bar{margin-top:auto;height:10cqw;display:flex;align-items:center;gap:2cqw;padding:0 2.6cqw;background:linear-gradient(#d9dde2,#c6cbd2);border-top:.4cqw solid #b8bec6}
+.arrow{width:7cqw;height:7cqw;padding:0;border:0;border-radius:1.4cqw;background:#fff;box-shadow:0 .4cqw 0 #a9afb8;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.arrow::before{content:"";border:1.6cqw solid transparent;border-right:2.2cqw solid #7d848e;margin-left:-1.2cqw}
+.arrow.r::before{border-right:1.6cqw solid transparent;border-left:2.2cqw solid #7d848e;margin:0 -1.2cqw 0 0}
+.dots{flex:1;display:flex;justify-content:center;gap:1.2cqw}
+.dots i{width:3.6cqw;height:3.6cqw;border-radius:.8cqw;background:#eef0f3;border:.3cqw solid #b1b7bf;background-size:cover}
+.dots i.cur{outline:.6cqw solid var(--blue);outline-offset:.4cqw}
+
+/* yan bilgi */
+.info{width:min(100%,480px)}
+@media (min-width:920px){.info{width:auto;padding-top:8px}}
+.info h1{font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.card{margin-top:12px;background:#fff;border-radius:16px;padding:20px;border:1px solid var(--line)}
+.card[hidden]{display:none}
+.card h2{font-size:clamp(22px,3vw,28px);font-weight:800}
+.card .sub{margin-top:4px;color:var(--muted);font-size:14px}
+.card .desc{margin-top:12px;font-weight:600}
+.meta{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13px}
 .meta dt{color:var(--muted)}
 .meta dd{margin:0;overflow-wrap:anywhere}
 .meta code{font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
-.actions{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font:600 14px/1 Inter,sans-serif;text-decoration:none;border:1px solid var(--line);background:var(--card)}
-.btn:hover{border-color:#c4c8ce}
-.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.btn-primary:hover{filter:brightness(1.06);border-color:var(--accent)}
-.soon{display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;color:#c4c8ce}
-
-/* simge şeridi */
-.shelf{margin-top:24px;display:flex;gap:10px;justify-content:safe center;overflow-x:auto;padding:12px 12px 14px;scroll-snap-type:x mandatory;scrollbar-width:none}
-.shelf::-webkit-scrollbar{display:none}
-@media (min-width:600px){.shelf{gap:14px}.tile{width:76px;height:76px}}
-.tile{flex:0 0 auto;scroll-snap-align:center;width:66px;height:66px;padding:0;border:3px solid #fff;border-radius:18px;background:#e3e6ea;overflow:hidden;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12);transition:transform .15s ease,box-shadow .15s ease}
-.tile img{width:100%;height:100%;object-fit:cover}
-.tile[aria-selected="true"]{transform:scale(1.12);box-shadow:0 0 0 3px var(--accent),0 6px 14px rgba(0,0,0,.15)}
-.tile:hover{transform:scale(1.06)}
-.tile[aria-selected="true"]:hover{transform:scale(1.12)}
-.tile.empty{display:flex;align-items:center;justify-content:center;font:700 18px/1 Inter,sans-serif;color:#9aa0a8;background:#e9ebee}
-.no-js .shelf,.no-js .label{display:none}
-.label{margin-top:4px;text-align:center;font-size:13px;color:var(--muted);min-height:20px}
-
-/* nasıl */
-.how{margin-top:32px;border-top:1px solid var(--line)}
-.how summary{cursor:pointer;padding:16px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+.how{margin-top:12px;background:#fff;border-radius:16px;border:1px solid var(--line)}
+.how summary{cursor:pointer;padding:16px 20px;font-weight:800;list-style:none;display:flex;justify-content:space-between}
 .how summary::-webkit-details-marker{display:none}
-.how summary::after{content:"+";color:var(--muted);font-weight:400}
+.how summary::after{content:"+";color:var(--muted)}
 .how[open] summary::after{content:"−"}
-.how ol{margin:0 0 16px;padding-left:20px}
+.how ol{margin:0;padding:0 20px 0 40px}
 .how li{margin:6px 0}
-.how p{color:var(--muted);font-size:14px;margin-bottom:16px}
+.how p{padding:10px 20px 18px;color:var(--muted);font-size:14px}
+.foot{margin-top:16px;color:var(--muted);font-size:12px}
 
-footer{padding:24px 0 36px;color:var(--muted);font-size:12px}
-footer .wrap{border-top:1px solid var(--line);padding-top:20px}
-
-@media (prefers-reduced-motion:reduce){.tile{transition:none}}
+/* JS yokken tüm kartlar görünür */
+.no-js .rail,.no-js .bar,.no-js .bubble,.no-js .acts{display:none}
+@media (prefers-reduced-motion:reduce){.track,.tile,.view img,.view .soon{transition:none}}
 </style>
 </head>
 <body class="no-js">
 <script>document.body.classList.replace('no-js','js')</script>
 
-<header class="bar">
-  <div class="wrap">
-    <h1>DS Türkçe</h1>
-    <a href="https://github.com/tetsu859" rel="noopener">GitHub</a>
+<main class="stage">
+  <div class="ds">
+    <div class="half">
+      <section class="scr top" aria-label="Üst ekran">
+        <div class="status">
+          <span class="user">DS Türkçe</span>
+          <time id="saat">--:--</time>
+          <time id="tarih">--.--</time>
+          <span class="batt" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div class="view">
+          <img src="img/ust-trace.webp" width="512" height="384" alt="Trace Memory oyunundan Türkçe ekran: Ah, Ashley, uyandın mı?" data-for="trace-memory" data-on fetchpriority="high">
+          <img src="img/ust-layton.webp" width="512" height="384" alt="Professor Layton oyunundan Türkçe bulmaca metni" data-for="professor-layton" loading="lazy">
+          <img src="img/ust-tomodachi.webp" width="512" height="384" alt="Tomodachi Collection oyunundan Türkçe Mii Haber ekranı" data-for="tomodachi-collection" loading="lazy">
+          <div class="soon" data-for="sirada"><b>?</b>Yakında</div>
+        </div>
+      </section>
+    </div>
+    <div class="hinge" aria-hidden="true"></div>
+    <div class="half">
+      <section class="scr bottom" aria-label="Alt ekran">
+        <div class="bubble" aria-live="polite">
+          <img class="mini" id="b-img" src="img/ikon-trace.webp" width="256" height="256" alt="">
+          <div><strong id="b-name">Trace Memory</strong><span id="b-sub">Türkçe yama v1.0</span></div>
+        </div>
+        <div class="rail">
+          <div class="track" role="tablist" aria-label="Oyunlar">
+            <button class="tile" role="tab" id="t-trace" aria-controls="trace-memory" data-name="Trace Memory" data-sub="Türkçe yama v1.0" data-icon="img/ikon-trace.webp" data-dl="https://github.com/tetsu859/trace-memory-tr/releases/latest" data-repo="https://github.com/tetsu859/trace-memory-tr"><img src="img/ikon-trace.webp" width="256" height="256" alt="Trace Memory"></button>
+            <button class="tile" role="tab" id="t-layton" aria-controls="professor-layton" data-name="Professor Layton" data-sub="and the Curious Village · v1.0" data-icon="img/ikon-layton.webp" data-dl="https://github.com/tetsu859/professor-layton-tr/releases/latest" data-repo="https://github.com/tetsu859/professor-layton-tr"><img src="img/ikon-layton.webp" width="256" height="256" alt="Professor Layton"></button>
+            <button class="tile" role="tab" id="t-tomodachi" aria-controls="tomodachi-collection" data-name="Tomodachi Collection" data-sub="Türkçe yama v1.0" data-icon="img/ikon-tomodachi.webp" data-dl="https://github.com/tetsu859/tomodachi-collection-tr/releases/latest" data-repo="https://github.com/tetsu859/tomodachi-collection-tr"><img src="img/ikon-tomodachi.webp" width="256" height="256" alt="Tomodachi Collection"></button>
+            <button class="tile q" role="tab" id="t-sirada" aria-controls="sirada" data-name="Sırada" data-sub="Hotel Dusk · Chrono Trigger" data-icon="" aria-label="Sırada">?</button>
+            <span class="slot" aria-hidden="true"></span>
+            <span class="slot" aria-hidden="true"></span>
+            <span class="slot" aria-hidden="true"></span>
+            <span class="slot" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="acts" id="acts">
+          <a class="go" id="a-dl" href="https://github.com/tetsu859/trace-memory-tr/releases/latest">İndir</a>
+          <a class="more" id="a-repo" href="https://github.com/tetsu859/trace-memory-tr">Ayrıntılar</a>
+        </div>
+        <div class="bar">
+          <button class="arrow" id="prev" aria-label="Önceki oyun"></button>
+          <div class="dots" aria-hidden="true"></div>
+          <button class="arrow r" id="next" aria-label="Sonraki oyun"></button>
+        </div>
+      </section>
+    </div>
   </div>
-</header>
 
-<main class="wrap">
-  <section class="screen" aria-label="Seçili oyun">
+  <div class="info">
+    <h1>Nintendo DS Türkçe yamalar</h1>
 
-    <article class="panel" id="trace-memory" role="tabpanel" aria-labelledby="t-trace">
-      <img class="shot" src="img/trace-sohbet.webp" width="512" height="768" alt="Trace Memory, Türkçe konuşma ekranı" fetchpriority="high">
-      <div>
-        <h2>Trace Memory</h2>
-        <p class="sub">CING, 2005 · Avrupa'da Another Code: Two Memories</p>
-        <p class="desc">Ashley, on dört yaşına girmeden bir gün önce ölü sandığı babasından mektup alır ve Blood Edward Adası'na gider. Diyaloglar, mektuplar ve yazılı resimler dahil tam Türkçe.</p>
-        <dl class="meta">
-          <dt>Sürüm</dt><dd>Trace Memory (USA), ANOE</dd>
-          <dt>SHA-1</dt><dd><code>3483619bbf85bec08009e8b04a07926fbf593f4d</code></dd>
-        </dl>
-        <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/tetsu859/trace-memory-tr/releases/latest">Yamayı indir · v1.0</a>
-          <a class="btn" href="https://github.com/tetsu859/trace-memory-tr">Ayrıntılar</a>
-        </div>
-      </div>
+    <article class="card" id="trace-memory" role="tabpanel" aria-labelledby="t-trace">
+      <h2>Trace Memory</h2>
+      <p class="sub">CING, 2005 · Avrupa'da Another Code: Two Memories</p>
+      <p class="desc">Ashley, on dört yaşına girmeden bir gün önce ölü sandığı babasından mektup alır ve Blood Edward Adası'na gider. Diyaloglar, mektuplar ve yazılı resimler dahil tam Türkçe.</p>
+      <dl class="meta">
+        <dt>Sürüm</dt><dd>Trace Memory (USA), ANOE</dd>
+        <dt>SHA-1</dt><dd><code>3483619bbf85bec08009e8b04a07926fbf593f4d</code></dd>
+        <dt>İndir</dt><dd><a href="https://github.com/tetsu859/trace-memory-tr/releases/latest">GitHub Releases</a></dd>
+      </dl>
     </article>
 
-    <article class="panel" id="professor-layton" role="tabpanel" aria-labelledby="t-layton">
-      <img class="shot" src="img/layton-sohbet.webp" width="512" height="768" alt="Professor Layton, Luke ve Layton Türkçe diyalog" loading="lazy">
-      <div>
-        <h2>Professor Layton and the Curious Village</h2>
-        <p class="sub">LEVEL-5, 2007</p>
-        <p class="desc">Layton ve Luke, bir mirasın peşinde St. Mystere köyüne gelir. Bütün bulmacalar, ipuçları ve çözümler Türkçe; kelime oyunlu bulmacalar yeniden kuruldu.</p>
-        <dl class="meta">
-          <dt>Sürüm</dt><dd>Curious Village (USA), A5FE</dd>
-          <dt>SHA-1</dt><dd><code>dd2841e98b0301831c617e401d8400f7adc394b0</code></dd>
-        </dl>
-        <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/tetsu859/professor-layton-tr/releases/latest">Yamayı indir · v1.0</a>
-          <a class="btn" href="https://github.com/tetsu859/professor-layton-tr">Ayrıntılar</a>
-        </div>
-      </div>
+    <article class="card" id="professor-layton" role="tabpanel" aria-labelledby="t-layton">
+      <h2>Professor Layton and the Curious Village</h2>
+      <p class="sub">LEVEL-5, 2007</p>
+      <p class="desc">Layton ve Luke, bir mirasın peşinde St. Mystere köyüne gelir. Bütün bulmacalar, ipuçları ve çözümler Türkçe; kelime oyunlu bulmacalar yeniden kuruldu.</p>
+      <dl class="meta">
+        <dt>Sürüm</dt><dd>Curious Village (USA), A5FE</dd>
+        <dt>SHA-1</dt><dd><code>dd2841e98b0301831c617e401d8400f7adc394b0</code></dd>
+        <dt>İndir</dt><dd><a href="https://github.com/tetsu859/professor-layton-tr/releases/latest">GitHub Releases</a></dd>
+      </dl>
     </article>
 
-    <article class="panel" id="tomodachi-collection" role="tabpanel" aria-labelledby="t-tomodachi">
-      <img class="shot" src="img/tomodachi-haber.webp" width="512" height="768" alt="Tomodachi Collection, Türkçe Mii Haber ekranı" loading="lazy">
-      <div>
-        <h2>Tomodachi Collection</h2>
-        <p class="sub">Nintendo, 2009 · yalnız Japonya'da çıktı</p>
-        <p class="desc">Tomodachi Life serisinin ilk oyunu. Konuşmalar, haberler, meslek falları ve şarkı kelimeleri Türkçe; klavyeye ğ, ı, İ, ş eklendi.</p>
-        <dl class="meta">
-          <dt>Sürüm</dt><dd>Tomodachi Collection (Japan) Rev 1, CCUJ</dd>
-          <dt>SHA-1</dt><dd><code>f37d5ff0e3444cf3fab38890efb71f4f14c96994</code></dd>
-        </dl>
-        <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/tetsu859/tomodachi-collection-tr/releases/latest">Yamayı indir · v1.0</a>
-          <a class="btn" href="https://github.com/tetsu859/tomodachi-collection-tr">Ayrıntılar</a>
-        </div>
-      </div>
+    <article class="card" id="tomodachi-collection" role="tabpanel" aria-labelledby="t-tomodachi">
+      <h2>Tomodachi Collection</h2>
+      <p class="sub">Nintendo, 2009 · yalnız Japonya'da çıktı</p>
+      <p class="desc">Tomodachi Life serisinin ilk oyunu. Konuşmalar, haberler, meslek falları ve şarkı kelimeleri Türkçe; klavyeye ğ, ı, İ, ş eklendi.</p>
+      <dl class="meta">
+        <dt>Sürüm</dt><dd>Tomodachi Collection (Japan) Rev 1, CCUJ</dd>
+        <dt>SHA-1</dt><dd><code>f37d5ff0e3444cf3fab38890efb71f4f14c96994</code></dd>
+        <dt>İndir</dt><dd><a href="https://github.com/tetsu859/tomodachi-collection-tr/releases/latest">GitHub Releases</a></dd>
+      </dl>
     </article>
 
-    <article class="panel" id="sirada" role="tabpanel" aria-labelledby="t-sirada">
-      <div class="shot soon" aria-hidden="true">?</div>
-      <div>
-        <h2>Sırada</h2>
-        <p class="desc">Hotel Dusk: Room 215 ve Chrono Trigger. İkisinin de çevirisi bitti, oyun içi testler sürüyor.</p>
-      </div>
+    <article class="card" id="sirada" role="tabpanel" aria-labelledby="t-sirada">
+      <h2>Sırada</h2>
+      <p class="desc">Hotel Dusk: Room 215 ve Chrono Trigger. İkisinin de çevirisi bitti, oyun içi testler sürüyor.</p>
     </article>
-  </section>
 
-  <div class="shelf" role="tablist" aria-label="Oyunlar">
-    <button class="tile" role="tab" id="t-trace" aria-controls="trace-memory" data-name="Trace Memory"><img src="img/ikon-trace.webp" width="256" height="256" alt="Trace Memory"></button>
-    <button class="tile" role="tab" id="t-layton" aria-controls="professor-layton" data-name="Professor Layton"><img src="img/ikon-layton.webp" width="256" height="256" alt="Professor Layton"></button>
-    <button class="tile" role="tab" id="t-tomodachi" aria-controls="tomodachi-collection" data-name="Tomodachi Collection"><img src="img/ikon-tomodachi.webp" width="256" height="256" alt="Tomodachi Collection"></button>
-    <button class="tile empty" role="tab" id="t-sirada" aria-controls="sirada" data-name="Sırada" aria-label="Sırada">?</button>
+    <details class="how">
+      <summary>Yama nasıl uygulanır?</summary>
+      <ol>
+        <li><a href="https://www.marcrobledo.com/RomPatcher.js/" rel="noopener">Rom Patcher JS</a> sayfasını açın.</li>
+        <li><b>ROM file</b> olarak kendi oyun dosyanızı, <b>Patch file</b> olarak <code>.xdelta</code> yamasını seçin.</li>
+        <li><b>Apply patch</b> düğmesine basıp çıkan dosyayı kaydedin.</li>
+      </ol>
+      <p>İşlem tarayıcıda yapılır, dosyanız hiçbir sunucuya gitmez. Yama uygulanmıyorsa oyun dosyanız farklı bir sürümdür; SHA-1 değeri yukarıdakiyle aynı olmalı.</p>
+    </details>
+
+    <p class="foot">Ticari olmayan hayran çevirileri. Oyunlar sahiplerine (Nintendo, CING, LEVEL-5) aittir. Bu site Nintendo ile bağlantılı değildir. Burada ROM yoktur, yamalı dosya satılamaz. · <a href="https://github.com/tetsu859">GitHub</a></p>
   </div>
-  <p class="label" aria-hidden="true"></p>
-
-  <details class="how">
-    <summary>Yama nasıl uygulanır?</summary>
-    <ol>
-      <li><a href="https://www.marcrobledo.com/RomPatcher.js/" rel="noopener">Rom Patcher JS</a> sayfasını açın.</li>
-      <li><b>ROM file</b> olarak kendi oyun dosyanızı, <b>Patch file</b> olarak <code>.xdelta</code> yamasını seçin.</li>
-      <li><b>Apply patch</b> düğmesine basıp çıkan dosyayı kaydedin.</li>
-    </ol>
-    <p>İşlem tarayıcıda yapılır, dosyanız hiçbir sunucuya gitmez. Yama uygulanmıyorsa oyun dosyanız farklı bir sürümdür; SHA-1 değeri yukarıdakiyle aynı olmalı.</p>
-  </details>
 </main>
-
-<footer>
-  <div class="wrap">Ticari olmayan hayran çevirileri. Oyunlar sahiplerine (Nintendo, CING, LEVEL-5) aittir. Burada ROM yoktur, yamalı dosya satılamaz.</div>
-</footer>
 
 <script>
 (() => {
+  const $ = s => document.querySelector(s);
   const tabs = [...document.querySelectorAll('.tile')];
-  const label = document.querySelector('.label');
-  function select(tab, opts = {}) {
-    tabs.forEach(t => {
-      const on = t === tab;
+  const rail = $('.rail'), track = $('.track'), dots = $('.dots');
+  const views = [...document.querySelectorAll('.view [data-for]')];
+  const slots = [...track.children];
+  slots.forEach(el => {
+    const i = document.createElement('i');
+    if (el.dataset && el.dataset.icon) i.style.backgroundImage = `url(${el.dataset.icon})`;
+    dots.append(i);
+  });
+  let cur = 0;
+
+  function center() {
+    const t = tabs[cur];
+    const x = rail.clientWidth / 2 - (t.offsetLeft + t.offsetWidth / 2);
+    track.style.setProperty('--x', x + 'px');
+  }
+  function select(i, opts = {}) {
+    cur = (i + tabs.length) % tabs.length;
+    const tab = tabs[cur], id = tab.getAttribute('aria-controls');
+    tabs.forEach((t, k) => {
+      const on = k === cur;
       t.setAttribute('aria-selected', on);
       t.tabIndex = on ? 0 : -1;
       document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      dots.children[k].classList.toggle('cur', on);
     });
-    label.textContent = tab.dataset.name;
-    if (opts.init) return;
-    if (opts.focus) tab.focus();
-    tab.scrollIntoView({block: 'nearest', inline: 'center'});
-    history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
+    views.forEach(v => v.toggleAttribute('data-on', v.dataset.for === id));
+    $('#b-name').textContent = tab.dataset.name;
+    $('#b-sub').textContent = tab.dataset.sub;
+    const img = $('#b-img');
+    img.hidden = !tab.dataset.icon;
+    if (tab.dataset.icon) img.src = tab.dataset.icon;
+    const has = !!tab.dataset.dl;
+    $('#a-dl').hidden = $('#a-repo').hidden = !has;
+    if (has) { $('#a-dl').href = tab.dataset.dl; $('#a-repo').href = tab.dataset.repo; }
+    center();
+    if (opts.focus) tab.focus({preventScroll: true});
+    if (!opts.init) history.replaceState(null, '', '#' + id);
   }
+
   tabs.forEach((t, i) => {
-    t.addEventListener('click', () => select(t));
+    t.addEventListener('click', () => select(i));
     t.addEventListener('keydown', e => {
       const d = {ArrowRight: 1, ArrowLeft: -1}[e.key];
-      if (d) { e.preventDefault(); select(tabs[(i + d + tabs.length) % tabs.length], {focus: true}); }
+      if (d) { e.preventDefault(); select(cur + d, {focus: true}); }
     });
   });
-  const start = tabs.find(t => '#' + t.getAttribute('aria-controls') === location.hash) || tabs[0];
-  select(start, {init: true});
+  $('#prev').addEventListener('click', () => select(cur - 1));
+  $('#next').addEventListener('click', () => select(cur + 1));
+
+  let sx = null;
+  rail.addEventListener('pointerdown', e => { sx = e.clientX; });
+  rail.addEventListener('pointerup', e => {
+    if (sx === null) return;
+    const dx = e.clientX - sx; sx = null;
+    if (Math.abs(dx) > 30) select(cur + (dx < 0 ? 1 : -1));
+  });
+
+  const pad = n => String(n).padStart(2, '0');
+  function tick() {
+    const d = new Date();
+    $('#saat').textContent = pad(d.getHours()) + ':' + pad(d.getMinutes());
+    $('#tarih').textContent = pad(d.getDate()) + '.' + pad(d.getMonth() + 1);
+  }
+  tick(); setInterval(tick, 15000);
+
+  new ResizeObserver(center).observe(rail);
+  const start = tabs.findIndex(t => '#' + t.getAttribute('aria-controls') === location.hash);
+  select(start < 0 ? 0 : start, {init: true});
 })();
 </script>
 </body>

@@ -54,15 +54,21 @@ a{color:inherit;text-decoration:none}
 /* menü */
 .photo{flex:1;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center;gap:clamp(20px,3vw,48px);padding:0 clamp(16px,3vw,48px)}
 .side{flex:1;min-width:0;max-width:360px;position:relative;align-self:stretch}
-.side>div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:0;visibility:hidden;transition:opacity .25s}
+.side>div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:10px;opacity:0;visibility:hidden;transition:opacity .25s}
 .side>div[data-on]{opacity:1;visibility:visible}
 .side.l>div{text-align:right;align-items:flex-end}
 .side h3{margin:0;font-size:clamp(13px,1.8vh,16px);font-weight:800;letter-spacing:.04em;color:var(--user)}
 .side p{margin:4px 0 0;font-size:clamp(15px,2.1vh,19px);font-weight:600;color:#505050;line-height:1.45}
 .side dl{margin:4px 0 0;display:grid;gap:2px}
 .side dt{font-size:clamp(12px,1.6vh,14px);font-weight:700;color:#8a8a8a}
-.side dd{margin:0 0 8px;font-size:clamp(15px,2vh,18px);color:#404040;overflow-wrap:anywhere}
+.side dd{margin:0 0 5px;font-size:clamp(15px,2vh,18px);color:#404040;overflow-wrap:anywhere}
 .side code{font:clamp(12px,1.6vh,14px)/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:#404040}
+.side .art{flex:0 0 auto;width:auto;height:clamp(56px,31cqh,200px);object-fit:contain}
+@container (max-height:400px){.side .tr,.side .test{display:none}}
+@container (max-height:240px){.side .art{display:none}}
+.side .box{border-radius:2px;box-shadow:2px 3px 0 #b4b4b4,0 4px 12px rgba(0,0,0,.18)}
+.side .cart{filter:drop-shadow(2px 3px 0 #b4b4b4)}
+.side .credit{font-size:12px;font-weight:600;color:#9a9a9a}
 @media (max-width:959px){.side{display:none}}
 .frame{position:relative;flex:0 0 auto;width:min(100cqw - 40px,(100cqh - 20px) * 4 / 3);aspect-ratio:4/3;background:#f8f8f8;padding:clamp(4px,.6vw,8px);box-shadow:3px 3px 0 #a8a8a8,0 0 0 1px #c8c8c8}
 .frame img,.frame .note{position:absolute;inset:clamp(4px,.6vw,8px);width:calc(100% - 2 * clamp(4px,.6vw,8px));height:calc(100% - 2 * clamp(4px,.6vw,8px));object-fit:cover;opacity:0;transition:opacity .25s}
@@ -86,7 +92,7 @@ a{color:inherit;text-decoration:none}
 .bubble::before,.bubble::after{content:"";position:absolute;left:50%;transform:translateX(-50%);border-style:solid;border-color:transparent}
 .bubble::before{bottom:-15px;border-width:13px 12px 0;border-top-color:var(--edge)}
 .bubble::after{bottom:-10px;border-width:10px 9px 0;border-top-color:#d4d4d4}
-.mini{flex:0 0 auto;width:clamp(44px,6.4vh,68px);height:clamp(44px,6.4vh,68px);border-radius:6px;border:2px solid #303030;object-fit:cover}
+.mini{flex:0 0 auto;height:clamp(46px,6.6vh,70px);width:auto;aspect-ratio:96/85;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 .mini[hidden]{display:none}
 .bubble div{min-width:0;text-align:center}
 .bubble h2{margin:0;font-size:clamp(18px,min(2.6vw,3.4vh),32px);font-weight:700;line-height:1.2}
@@ -138,9 +144,9 @@ a{color:inherit;text-decoration:none}
 
 <div class="photo">
   <aside class="side l" aria-label="Oyun hakkında">
-    <div data-for="trace-memory" data-on><section><h3>HİKÂYE</h3><p>Ashley, on dört yaşına girmeden bir gün önce ölü sandığı babasından mektup alır ve Blood Edward Adası'na gider.</p></section><section><h3>ÇEVRİLEN</h3><p>Tüm diyaloglar, mektuplar, günlükler, DTS mesajları ve yazılı resimler.</p></section></div>
-    <div data-for="professor-layton"><section><h3>HİKÂYE</h3><p>Layton ve Luke, bir mirasın peşinde St. Mystere köyüne gelir. Köyde herkes bir bulmacayla konuşur.</p></section><section><h3>ÇEVRİLEN</h3><p>Bütün konuşmalar, bulmacalar, ipuçları ve çözümler. Kelime oyunlu bulmacalar Türkçede yeniden kuruldu.</p></section></div>
-    <div data-for="tomodachi-collection"><section><h3>HİKÂYE</h3><p>Tomodachi Life serisinin ilk oyunu. Mii'lerle dolu bir adada onların dertlerini, aşklarını ve şarkılarını izlersin.</p></section><section><h3>ÇEVRİLEN</h3><p>Konuşmalar, haberler, meslek falları, şarkı kelimeleri ve menüler. Klavyeye ğ, ı, İ, ş eklendi.</p></section></div>
+    <div data-for="trace-memory" data-on><img class="art box" src="img/kapak-trace.webp" width="384" height="340" alt="Trace Memory kutu kapağı" loading="lazy"><section><h3>HİKÂYE</h3><p>Ashley, on dört yaşına girmeden bir gün önce ölü sandığı babasından mektup alır ve Blood Edward Adası'na gider.</p></section><section class="tr"><h3>ÇEVRİLEN</h3><p>Tüm diyaloglar, mektuplar, günlükler, DTS mesajları ve yazılı resimler.</p></section></div>
+    <div data-for="professor-layton"><img class="art box" src="img/kapak-layton.webp" width="384" height="340" alt="Professor Layton and the Curious Village kutu kapağı" loading="lazy"><section><h3>HİKÂYE</h3><p>Layton ve Luke, bir mirasın peşinde St. Mystere köyüne gelir. Köyde herkes bir bulmacayla konuşur.</p></section><section class="tr"><h3>ÇEVRİLEN</h3><p>Bütün konuşmalar, bulmacalar, ipuçları ve çözümler. Kelime oyunlu bulmacalar Türkçede yeniden kuruldu.</p></section></div>
+    <div data-for="tomodachi-collection"><img class="art box" src="img/kapak-tomodachi.webp" width="384" height="340" alt="Tomodachi Collection kutu kapağı" loading="lazy"><section><h3>HİKÂYE</h3><p>Tomodachi Life serisinin ilk oyunu. Mii'lerle dolu bir adada onların dertlerini, aşklarını ve şarkılarını izlersin.</p></section><section class="tr"><h3>ÇEVRİLEN</h3><p>Konuşmalar, haberler, meslek falları, şarkı kelimeleri ve menüler. Klavyeye ğ, ı, İ, ş eklendi.</p></section></div>
     <div data-for="sirada"><section><h3>YOLDA</h3><p>Hotel Dusk: Room 215 ve Chrono Trigger. İkisinin de çevirisi bitti.</p></section></div>
   </aside>
   <div class="frame">
@@ -150,9 +156,9 @@ a{color:inherit;text-decoration:none}
     <div class="note" data-for="sirada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l1.5 2H20a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3.5zm3 4a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"/></svg><p>Hotel Dusk: Room 215 ve Chrono Trigger yolda. Çeviriler bitti, oyun içi testler sürüyor.</p></div>
   </div>
   <aside class="side r" aria-label="Uyumlu sürüm">
-    <div data-for="trace-memory" data-on><dl><dt>UYUMLU SÜRÜM</dt><dd>Trace Memory (USA)</dd><dt>OYUN KODU</dt><dd>ANOE</dd><dt>SHA-1</dt><dd><code>3483619bbf85bec08009e8b04a07926fbf593f4d</code></dd><dt>TEST</dt><dd>melonDS</dd></dl></div>
-    <div data-for="professor-layton"><dl><dt>UYUMLU SÜRÜM</dt><dd>Curious Village (USA)</dd><dt>OYUN KODU</dt><dd>A5FE</dd><dt>SHA-1</dt><dd><code>dd2841e98b0301831c617e401d8400f7adc394b0</code></dd><dt>TEST</dt><dd>melonDS</dd></dl></div>
-    <div data-for="tomodachi-collection"><dl><dt>UYUMLU SÜRÜM</dt><dd>Tomodachi Collection (Japan) Rev 1</dd><dt>OYUN KODU</dt><dd>CCUJ</dd><dt>SHA-1</dt><dd><code>f37d5ff0e3444cf3fab38890efb71f4f14c96994</code></dd><dt>TEST</dt><dd>melonDS</dd></dl></div>
+    <div data-for="trace-memory" data-on><img class="art cart" src="img/kartus-trace.webp" width="336" height="360" alt="Trace Memory kartuşu" loading="lazy"><dl><dt>UYUMLU SÜRÜM</dt><dd>Trace Memory (USA)</dd><dt>OYUN KODU</dt><dd>ANOE</dd><dt>SHA-1</dt><dd><code>3483619bbf85bec08009e8b04a07926fbf593f4d</code></dd><dt class="test">TEST</dt><dd class="test">melonDS</dd></dl><p class="credit">Kutu görselleri: GameTDB</p></div>
+    <div data-for="professor-layton"><img class="art cart" src="img/kartus-layton.webp" width="336" height="360" alt="Professor Layton and the Curious Village kartuşu" loading="lazy"><dl><dt>UYUMLU SÜRÜM</dt><dd>Curious Village (USA)</dd><dt>OYUN KODU</dt><dd>A5FE</dd><dt>SHA-1</dt><dd><code>dd2841e98b0301831c617e401d8400f7adc394b0</code></dd><dt class="test">TEST</dt><dd class="test">melonDS</dd></dl><p class="credit">Kutu görselleri: GameTDB</p></div>
+    <div data-for="tomodachi-collection"><img class="art cart" src="img/kutu-tomodachi.webp" width="240" height="216" alt="Tomodachi Collection kutusu" loading="lazy"><dl><dt>UYUMLU SÜRÜM</dt><dd>Tomodachi Collection (Japan) Rev 1</dd><dt>OYUN KODU</dt><dd>CCUJ</dd><dt>SHA-1</dt><dd><code>f37d5ff0e3444cf3fab38890efb71f4f14c96994</code></dd><dt class="test">TEST</dt><dd class="test">melonDS</dd></dl><p class="credit">Kutu görselleri: GameTDB</p></div>
     <div data-for="sirada"><dl><dt>DURUM</dt><dd>Oyun içi testler sürüyor</dd></dl></div>
   </aside>
 </div>
@@ -163,16 +169,16 @@ a{color:inherit;text-decoration:none}
     <a class="tab r" id="a-dl" href="https://github.com/tetsu859/trace-memory-tr/releases/latest">İndir<b>R</b></a>
   </div>
   <div class="bubble" aria-live="polite">
-    <img class="mini" id="b-img" src="img/ikon-trace.webp" width="256" height="256" alt="">
+    <img class="mini" id="b-img" src="img/kapak-trace-k.webp" width="96" height="85" alt="">
     <div><h2 id="b-name">Trace Memory</h2><p id="b-sub">CING, 2005 · Türkçe yama v1.0</p></div>
   </div>
 
   <div class="rail">
     <div class="track" role="tablist" aria-label="Oyunlar">
       <span class="bracket" aria-hidden="true"></span>
-      <button class="tile" role="tab" id="t-trace-memory" data-slug="trace-memory" data-name="Trace Memory" data-sub="CING, 2005 · Türkçe yama v1.0" data-icon="img/ikon-trace.webp" data-dl="https://github.com/tetsu859/trace-memory-tr/releases/latest" data-repo="https://github.com/tetsu859/trace-memory-tr"><img src="img/ikon-trace.webp" width="256" height="256" alt="Trace Memory"></button>
-      <button class="tile" role="tab" id="t-professor-layton" data-slug="professor-layton" data-name="Professor Layton and the Curious Village" data-sub="LEVEL-5, 2007 · Türkçe yama v1.0" data-icon="img/ikon-layton.webp" data-dl="https://github.com/tetsu859/professor-layton-tr/releases/latest" data-repo="https://github.com/tetsu859/professor-layton-tr"><img src="img/ikon-layton.webp" width="256" height="256" alt="Professor Layton and the Curious Village"></button>
-      <button class="tile" role="tab" id="t-tomodachi-collection" data-slug="tomodachi-collection" data-name="Tomodachi Collection" data-sub="Nintendo, 2009 · Türkçe yama v1.0" data-icon="img/ikon-tomodachi.webp" data-dl="https://github.com/tetsu859/tomodachi-collection-tr/releases/latest" data-repo="https://github.com/tetsu859/tomodachi-collection-tr"><img src="img/ikon-tomodachi.webp" width="256" height="256" alt="Tomodachi Collection"></button>
+      <button class="tile" role="tab" id="t-trace-memory" data-slug="trace-memory" data-name="Trace Memory" data-sub="CING, 2005 · Türkçe yama v1.0" data-icon="img/kapak-trace-k.webp" data-dl="https://github.com/tetsu859/trace-memory-tr/releases/latest" data-repo="https://github.com/tetsu859/trace-memory-tr"><img src="img/ikon-trace.webp" width="256" height="256" alt="Trace Memory"></button>
+      <button class="tile" role="tab" id="t-professor-layton" data-slug="professor-layton" data-name="Professor Layton and the Curious Village" data-sub="LEVEL-5, 2007 · Türkçe yama v1.0" data-icon="img/kapak-layton-k.webp" data-dl="https://github.com/tetsu859/professor-layton-tr/releases/latest" data-repo="https://github.com/tetsu859/professor-layton-tr"><img src="img/ikon-layton.webp" width="256" height="256" alt="Professor Layton and the Curious Village"></button>
+      <button class="tile" role="tab" id="t-tomodachi-collection" data-slug="tomodachi-collection" data-name="Tomodachi Collection" data-sub="Nintendo, 2009 · Türkçe yama v1.0" data-icon="img/kapak-tomodachi-k.webp" data-dl="https://github.com/tetsu859/tomodachi-collection-tr/releases/latest" data-repo="https://github.com/tetsu859/tomodachi-collection-tr"><img src="img/ikon-tomodachi.webp" width="256" height="256" alt="Tomodachi Collection"></button>
       <button class="tile q" role="tab" id="t-sirada" data-slug="sirada" data-name="Sırada" data-sub="Hotel Dusk ve Chrono Trigger, testler sürüyor" aria-label="Sırada">?</button>
       <span class="slot" aria-hidden="true"></span>
       <span class="slot" aria-hidden="true"></span>
